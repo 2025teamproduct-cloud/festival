@@ -344,6 +344,41 @@
     if (saved) toast('締めを保存しました。下のテキストもバックアップ推奨です');
   });
 
+  $('closingFileBtn').addEventListener('click', async () => {
+    const total = dayReceipts().reduce((s, r) => s + receiptTotal(r), 0);
+    const float = $('cFloat').value;
+    const actual = $('cActual').value;
+    const theoretical = num(float) + total;
+    const difference = actual === '' ? '未入力' : yen(num(actual) - theoretical);
+    const text = [
+      '総売り上げ\t' + yen(total),
+      '日付\t' + selDate,
+      '開始金\t' + (float === '' ? '未入力' : yen(num(float))),
+      '実際の現金\t' + (actual === '' ? '未入力' : yen(num(actual))),
+      '理論在高\t' + yen(theoretical),
+      '差額\t' + difference
+    ].join('\n');
+    const name = 'closing_' + selDate + '.txt';
+
+    try {
+      const file = new File([text], name, { type: 'text/plain' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: name });
+        return toast('締めデータを書き出しました');
+      }
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+    const a = h('a', { href: url, download: name });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    toast('締めデータをダウンロードしました');
+  });
+
   $('date').addEventListener('change', e => { if (e.target.value) { selDate = e.target.value; renderSales(); } });
   $('todayBtn').addEventListener('click', () => { selDate = dstr(new Date()); renderSales(); });
 
