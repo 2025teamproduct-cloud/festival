@@ -13,16 +13,16 @@ const DAY_LABELS = {
     day2: '2日目（11月22日）',
 };
 
-// 両日とも 11:00〜16:00
+// 両日とも 11:00〜15:30
 const DAY_SETTINGS = {
     day1: {
         startTimeMinutes: 11 * 60,
-        endTimeMinutes: 16 * 60,
+        endTimeMinutes: 15 * 60 + 30,
     },
 
     day2: {
         startTimeMinutes: 11 * 60,
-        endTimeMinutes: 16 * 60,
+        endTimeMinutes: 15 * 60 + 30,
     },
 };
 
