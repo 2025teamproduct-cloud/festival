@@ -351,12 +351,12 @@
     const theoretical = num(float) + total;
     const difference = actual === '' ? '未入力' : yen(num(actual) - theoretical);
     const text = [
-      '総売り上げ\t' + yen(total),
       '日付\t' + selDate,
       '開始金\t' + (float === '' ? '未入力' : yen(num(float))),
       '実際の現金\t' + (actual === '' ? '未入力' : yen(num(actual))),
       '理論在高\t' + yen(theoretical),
-      '差額\t' + difference
+      '差額\t' + difference,
+      '総売り上げ\t' + yen(total)
     ].join('\n');
     const name = 'closing_' + selDate + '.txt';
 
