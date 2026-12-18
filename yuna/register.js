@@ -59,6 +59,7 @@
   let cart = load(KEY.cart, []);           // [{id,name,price,qty}]
   let editMode = false;
   let selDate = '';
+  const salesSavedDates = new Set();
 
   /* ---------- ユーティリティ ---------- */
   const $ = id => document.getElementById(id);
@@ -229,6 +230,7 @@
       items: cart.map(c => ({ name: c.name, price: c.price, qty: c.qty }))
     };
     receipts.push(receipt);
+    salesSavedDates.clear();
     save(KEY.receipts, receipts);
     const saved = await cloudWrite('receipt-save', { receipt });
     const change = paid === '' ? null : num(paid) - total;
@@ -279,6 +281,7 @@
     $('cFloat').value = cl.float ?? '';
     $('cActual').value = cl.actual ?? '';
     renderClosing();
+    updateClosingSaveControl();
 
     // 商品別
     const agg = {};
@@ -310,6 +313,7 @@
           onclick: () => {
             if (confirm(r.time.slice(0, 5) + ' の会計（' + yen(receiptTotal(r)) + '）を削除しますか？')) {
               receipts = receipts.filter(x => x.id !== r.id);
+              salesSavedDates.clear();
               save(KEY.receipts, receipts);
               cloudWrite('receipt-delete', { id: r.id });
               renderSales();
@@ -334,10 +338,23 @@
     if (diff > 0) d.classList.add('pos');
     if (diff < 0) d.classList.add('neg');
   }
+  function updateClosingSaveControl() {
+    $('cSave').disabled = !salesSavedDates.has(selDate);
+  }
   $('cFloat').addEventListener('input', renderClosing);
   $('cActual').addEventListener('input', renderClosing);
 
+  $('salesSaveBtn').addEventListener('click', async () => {
+    const saved = await cloudWrite('receipts-replace', { receipts });
+    if (saved) {
+      salesSavedDates.add(selDate);
+      updateClosingSaveControl();
+      toast('売り上げをデータベースに保存しました');
+    }
+  });
+
   $('cSave').addEventListener('click', async () => {
+    if (!salesSavedDates.has(selDate)) return;
     closing[selDate] = { float: $('cFloat').value, actual: $('cActual').value };
     save(KEY.closing, closing);
     const saved = await cloudWrite('closing-save', { closing: { date: selDate, ...closing[selDate] } });
@@ -457,6 +474,7 @@
     }
     if (!confirm('全期間の売上を、このテキストの内容（' + parsed.length + '件の会計）で置き換えます。よろしいですか？')) return;
     receipts = parsed;
+    salesSavedDates.clear();
     save(KEY.receipts, receipts);
     const saved = await cloudWrite('receipts-replace', { receipts });
     renderSales();

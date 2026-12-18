@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <title>オラクルSQL 中級 対策問題集</title>
+    <meta name="claude:search"
+        content="Oracle SQL 中級の理解度テスト対策用の4択クイズ。関数、集計、結合、副問合せ、ビューの問題に答えると、すぐに解説と点数が出る。選択肢は毎回シャッフルされる。練習問題集、模擬テストに近い。">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <style>
+        :root {
+            --bg: #f6f7fb;
+            --card: #fff;
+            --tx: #1d2333;
+            --mu: #667;
+            --ac: #2f5bea;
+            --ok: #168a4a;
+            --ng: #c62f3b;
+            --bd: #d9dde8;
+            --okb: #e3f6ea;
+            --ngb: #fde8ea;
+            --cd: #eef0f7;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #14161d;
+                --card: #1e222d;
+                --tx: #e8eaf2;
+                --mu: #9aa1b5;
+                --ac: #7b9bff;
+                --ok: #4cd08a;
+                --ng: #ff7b86;
+                --bd: #323848;
+                --okb: #173325;
+                --ngb: #3a1c21;
+                --cd: #2a2f3d;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #14161d;
+            --card: #1e222d;
+            --tx: #e8eaf2;
+            --mu: #9aa1b5;
+            --ac: #7b9bff;
+            --ok: #4cd08a;
+            --ng: #ff7b86;
+            --bd: #323848;
+            --okb: #173325;
+            --ngb: #3a1c21;
+            --cd: #2a2f3d;
+            color-scheme: dark
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--tx);
+            font: 16px/1.7 "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif
+        }
+
+        main {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 20px 16px 60px
+        }
+
+        h1 {
+            font-size: 1.35rem;
+            margin: .3em 0
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 14px;
+            padding: 18px;
+            margin: 14px 0
+        }
+
+        .mu {
+            color: var(--mu);
+            font-size: .9rem
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: 1px solid var(--bd);
+            background: var(--card);
+            color: var(--tx);
+            border-radius: 10px;
+            padding: 10px 14px
+        }
+
+        button.p {
+            background: var(--ac);
+            color: #fff;
+            border-color: var(--ac);
+            font-weight: 700
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: default
+        }
+
+        .opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 8px 0
+        }
+
+        .opt.ok {
+            background: var(--okb);
+            border-color: var(--ok)
+        }
+
+        .opt.ng {
+            background: var(--ngb);
+            border-color: var(--ng)
+        }
+
+        .bar {
+            height: 8px;
+            background: var(--cd);
+            border-radius: 6px;
+            overflow: hidden
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: var(--ac);
+            transition: width .3s
+        }
+
+        code {
+            background: var(--cd);
+            padding: 1px 6px;
+            border-radius: 5px;
+            font-family: Consolas, Menlo, monospace;
+            font-size: .92em;
+            word-break: break-all
+        }
+
+        .tbl {
+            background: var(--cd);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-family: Consolas, Menlo, monospace;
+            font-size: .88rem;
+            white-space: pre-wrap;
+            margin: 8px 0
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--cd);
+            border-radius: 20px;
+            padding: 1px 10px;
+            font-size: .8rem;
+            margin-right: 6px
+        }
+
+        .neg {
+            color: var(--ng);
+            font-weight: 700
+        }
+
+        .ex {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 10px;
+            background: var(--cd)
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px
+        }
+
+        label {
+            display: block;
+            margin: 6px 0
+        }
+
+        .big {
+            font-size: 2.4rem;
+            font-weight: 800
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 14px 12px 32px
+            }
+
+            h1 {
+                font-size: 1.2rem
+            }
+
+            .card {
+                padding: 14px
+            }
+
+            button {
+                min-height: 44px
+            }
+
+            .row>button {
+                flex: 1 1 100%
+            }
+
+            label {
+                display: flex;
+                align-items: flex-start;
+                gap: 8px;
+                min-height: 44px
+            }
+
+            label input {
+                flex: 0 0 auto;
+                width: 18px;
+                height: 18px;
+                margin: 4px 0 0
+            }
+
+            .big {
+                font-size: clamp(1.8rem, 8vw, 2.4rem)
+            }
+
+            .tbl {
+                overflow-wrap: anywhere
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main id="app"></main>
+    <script>
+        // [カテゴリ, 問題文, [正解, 誤1, 誤2, 誤3], 解説, 誤り選択フラグ]
+        const Q = [
+            ["関数", "`bonus` が NULL、`salary` が 300000 の行で `SELECT salary + NVL(bonus, 0) FROM emp;` を実行した。結果は？", ["300000", "NULL", "0", "エラー"], "NVL は NULL を 0 に置き換えるので 300000 + 0 = 300000。`salary + bonus` なら NULL になる。"],
+            ["関数", "`SELECT SUBSTR('ORACLE', -3) FROM DUAL;` の結果は？", ["CLE", "ORA", "RAC", "ACL"], "開始位置が負だと後ろから数える。後ろ3文字目から最後までなので CLE。"],
+            ["関数", "`SELECT INSTR('ORACLE', 'X') FROM DUAL;` の結果は？", ["0", "NULL", "-1", "エラー"], "INSTR は見つからなければ 0 を返す。"],
+            ["関数", "`SELECT ROUND(1234.567, -2) FROM DUAL;` の結果は？", ["1200", "1234.57", "1235", "1230"], "負の数を指定すると整数の桁を丸める。-2 なら百の位まで。1234 は四捨五入で 1200。"],
+            ["関数", "`SELECT NVL2(bonus, 'あり', 'なし') FROM emp;` で `bonus` が NULL の行の結果は？", ["なし", "あり", "NULL", "エラー"], "NVL2 は式が NULL でなければ2番目、NULL なら3番目の値を返す。"],
+            ["関数", "`SELECT COALESCE(NULL, NULL, 30, 40) FROM DUAL;` の結果は？", ["30", "NULL", "40", "70"], "COALESCE は左から見て最初の NULL でない値を返す。"],
+            ["関数", "`SELECT NULLIF(10, 10) FROM DUAL;` の結果は？", ["NULL", "10", "0", "1"], "NULLIF は2つが等しければ NULL、等しくなければ式1を返す。"],
+            ["集計", "`emp` は5行で、`bonus` が NULL の行が2行ある。`SELECT COUNT(bonus) FROM emp;` の結果は？", ["3", "5", "2", "NULL"], "COUNT(列) はその列が NULL でない行だけ数える。COUNT(*) なら5。"],
+            ["集計", "`SELECT dept_id FROM emp GROUP BY dept_id WHERE AVG(salary) > 300000;` がエラーになる。正しい直し方は？", ["WHERE を HAVING AVG(salary) > 300000 に変え、GROUP BY の後ろに書く", "AVG を SUM に変える", "GROUP BY を ORDER BY に変える", "WHERE を GROUP BY の前に移す"], "集計結果での絞り込みは HAVING。WHERE には集計ファンクションを書けない。"],
+            ["集計", "`SELECT dept_id, last_name, COUNT(*) FROM emp GROUP BY dept_id;` がエラーになる原因は？", ["`last_name` が GROUP BY にも集計ファンクションにも入っていない", "COUNT(*) は GROUP BY と一緒に使えない", "dept_id は GROUP BY に書けない", "FROM 句の表名が足りない"], "SELECT 句の集計ファンクション以外の列は GROUP BY にも書く必要がある。"],
+            ["結合", "`emp` は5行（うち1行は `dept_id` が NULL）、`dept` は3行。`emp` の4行が `dept` と一致する。`emp e LEFT OUTER JOIN dept d ON e.dept_id = d.dept_id` は何行返る？", ["5行", "4行", "3行", "8行"], "左の表の行はすべて残る。内部結合なら4行だが、左外部結合は dept_id が NULL の行も残って5行。"],
+            ["結合", "`emp` は5行（1行は `dept_id` が NULL）、`dept` は4行（1つは社員がいない）。内部結合では4行になる。`FULL OUTER JOIN` では何行？", ["6行", "4行", "5行", "9行"], "内部結合の4行に、相手のいない emp の1行と相手のいない dept の1行が加わって6行。"],
+            ["結合", "`WHERE e.dept_id = d.dept_id(+)` の意味として正しいものは？", ["emp の行はすべて残り、相手のいない dept の列は NULL になる", "dept の行はすべて残る", "内部結合と同じ結果になる", "構文エラーになる"], "(+) を付けた側が、相手がいなければ NULL になる側。dept 側に付いているので emp が全行残る。"],
+            ["結合", "`FROM emp JOIN emp ON manager_id = emp_id` が「列の定義があいまい」エラーになる。直し方は？", ["表別名を付けて `emp e JOIN emp m ON e.manager_id = m.emp_id` にする", "JOIN を CROSS JOIN にする", "manager_id を削除する", "FROM 句から emp を1つ消す"], "自己結合は同じ表を2回使うので、表別名で区別する必要がある。"],
+            ["結合", "5行の表Aと4行の表Bを `CROSS JOIN` した結果は何行？", ["20行", "9行", "5行", "4行"], "クロス結合は全組み合わせを返す。5 × 4 = 20。"],
+            ["副問合せ", "`SELECT ... FROM emp WHERE dept_id NOT IN (SELECT dept_id FROM dept2);` の副問合せの結果に NULL が1つ含まれる。結果は？", ["1行も返らない", "NULL の行だけ返る", "NULL を無視して正しく返る", "エラーになる"], "NOT IN の一覧に NULL があると、どの行も条件が真にならず、1行も返らない。"],
+            ["集合演算", "表Aの結果が3行、表Bの結果が2行で、1行が重複している。`A UNION B` は何行返る？（ `UNION ALL` なら5行）", ["4行", "5行", "3行", "2行"], "UNION は重複を除くので 5 - 1 = 4行。"],
+            ["表の管理", "【誤っているものを選ぶ】`CHAR(10)` と `VARCHAR2(10)` の説明のうち、誤っているものは？", ["`VARCHAR2(10)` の列に 'SQL' を入れると、後ろが空白で埋まって10文字になる", "`CHAR(10)` の列に 'SQL' を入れると、後ろが空白で埋まって10文字になる", "`VARCHAR2(10)` の列に11文字を入れるとエラーになる", "`VARCHAR2` は Oracle で文字を入れるときにふつう使う型である"], "VARCHAR2 は入れた文字の分だけ保存される（'SQL' は3文字のまま）。空白で埋まるのは CHAR。", 1],
+            ["表の管理", "`DELETE FROM emp;` を実行した後と `TRUNCATE TABLE emp;` を実行した後で、`ROLLBACK` について正しいのは？", ["DELETE は取り消せるが、TRUNCATE は DDL なので取り消せない", "どちらも取り消せる", "どちらも取り消せない", "TRUNCATE は取り消せるが、DELETE は取り消せない"], "DELETE は DML なので COMMIT 前なら ROLLBACK で戻せる。TRUNCATE は DDL で自動的に確定される。"],
+            ["ビュー", "【誤っているものを選ぶ】ビューの説明のうち、誤っているものは？", ["ビューは元の表のデータをコピーして持つので、元の表を更新してもビューの結果は変わらない", "ビューは SELECT 文に名前を付けて保存したものである", "ビューを検索するたびに、元の表のデータが取り出される", "ビューで見せる列や行を限ると、データを守れる"], "ビュー自身はデータを持たないので、元の表を変えるとビューの検索結果も変わる。", 1],
+            ["ビュー", "`CREATE VIEW v AS SELECT dept_id, SUM(salary) total FROM emp GROUP BY dept_id;` のビュー `v` に `INSERT` を実行するとどうなる？", ["エラーになる", "emp に行が追加される", "dept_id だけが追加される", "自動的に UPDATE になる"], "GROUP BY・集計ファンクション・DISTINCT を含むビューは、行を変更（DML）できない。"],
+            ["基礎", "主キーの説明として正しいものは？", ["行を1つに決める列で、同じ値も NULL も入らない", "同じ値は入らないが NULL は入る", "1つの表に何個でも付けられる", "ほかの表の主キーを指す列"], "主キーは行を1つに決める列。同じ値も NULL も入らず、1つの表に1つだけ。ほかの表の主キーを指すのは外部キー。"],
+            ["基礎", "SQL 文の分類で、DDL（データ定義）に当たるものは？", ["TRUNCATE", "MERGE", "ROLLBACK", "UPDATE"], "DDL は CREATE・ALTER・DROP・TRUNCATE。MERGE と UPDATE は DML、ROLLBACK はトランザクション制御。"],
+            ["基礎", "列別名を大文字・小文字そのまま、空白入りで出したい。正しい書き方は？", ["`salary * 12 AS \"Annual Salary\"`", "`salary * 12 AS 'Annual Salary'`", "`salary * 12 AS Annual Salary`", "`salary * 12 AS [Annual Salary]`"], "空白や大文字・小文字を保つ別名は二重引用符で囲む。一重引用符は文字の値用。"],
+            ["基礎", "`SELECT 100 + 20 * 3 FROM DUAL;` の結果は？", ["160", "360", "120", "260"], "* が + より先に計算されるので 100 + 60 = 160。(100 + 20) * 3 なら 360。"],
+            ["基礎", "`SELECT 'It''s' FROM DUAL;` の結果は？", ["It's", "Its", "It''s", "エラー"], "文字の中の一重引用符は2つ続けて書き、結果では1つになる。"],
+            ["基礎", "`bonus` が NULL の行を探す正しい条件は？", ["`WHERE bonus IS NULL`", "`WHERE bonus = NULL`", "`WHERE bonus = 0`", "`WHERE bonus = ''`"], "NULL との比較は = ではなく IS NULL を使う。NULL は 0 でも空白でもない。"],
+            ["基礎", "`SELECT DISTINCT dept_id, job FROM emp;` で、まとめられるのはどんな行？", ["dept_id と job の組み合わせが同じ行", "dept_id が同じ行", "job が同じ行", "どちらかが同じ行"], "列を2つ以上書いたときは、値の組み合わせが同じ行が1つにまとめられる。"],
+            ["基礎", "`WHERE last_name LIKE '_a%'` に一致するのは？", ["Sato（2文字目が a）", "Aoki（先頭が A）", "Tanaka（3文字目が n）で a は2文字目でない", "a（1文字だけ）"], "_ は1文字、% は0文字以上。2文字目が小文字の a の Sato が一致する。大文字小文字は区別される。"],
+            ["基礎", "`SELECT bonus FROM emp ORDER BY bonus;` で NULL の行はどこに並ぶ？", ["最後", "最初", "0 の次", "表示されない"], "昇順では NULL は最後、降順では最初。NULLS FIRST・NULLS LAST で変えられる。"],
+            ["関数", "`SELECT ROUND(10 / 3, 2) FROM DUAL;` の結果は？", ["3.33", "3.34", "3", "3.3"], "10 / 3 = 3.333... を小数2桁に四捨五入して 3.33。"],
+            ["関数", "`SELECT INITCAP('oracle sql') FROM DUAL;` の結果は？", ["Oracle Sql", "Oracle sql", "ORACLE SQL", "oracle sql"], "INITCAP は単語の先頭だけ大文字にする。"],
+            ["関数", "`SELECT LPAD('7', 3, '0') FROM DUAL;` の結果は？", ["007", "700", "070", "7"], "LPAD は決めた長さ（3）になるまで左を指定の文字で埋める。"],
+            ["関数", "`SELECT LENGTH(TRIM(' SQL ')) FROM DUAL;` の結果は？", ["3", "5", "4", "6"], "内側の TRIM で前後の空白を取り 'SQL'、その長さが 3。入れ子は内側から計算される。"],
+            ["関数", "`SELECT MOD(10, 3) FROM DUAL;` の結果は？", ["1", "3", "0", "3.33"], "MOD は割り算の余りを返す。10 ÷ 3 = 3 余り 1。"],
+            ["関数", "`SELECT LAST_DAY(TO_DATE('2026/12/19', 'YYYY/MM/DD')) FROM DUAL;` が返す日付は？", ["2026年12月31日", "2026年12月19日", "2027年1月1日", "2026年11月30日"], "LAST_DAY はその月の最後の日を返す。"],
+            ["関数", "`SELECT TO_CHAR(1234567, '9,999,999') FROM DUAL;` の結果は？", ["1,234,567", "1234567", "1,234,56", "エラー"], "TO_CHAR は書式に合わせて数値を文字にする。"],
+            ["関数", "`SELECT 'abc' + 1 FROM DUAL;` の結果は？", ["エラー", "1", "abc1", "NULL"], "'abc' は数値に変えられないのでエラー。'100' + 1 なら 101 になる。"],
+            ["関数", "`salary` が 250000 の行で `CASE WHEN salary >= 300000 THEN 'A' WHEN salary >= 200000 THEN 'B' ELSE 'C' END` の結果は？", ["B", "A", "C", "NULL"], "CASE は上から順に調べ、最初に当てはまった WHEN の値を返す。250000 は2番目で当てはまる。"],
+            ["結合", "内部結合（`JOIN` ・ `INNER JOIN`）の説明として正しいものは？", ["結合条件に合う行だけを返す", "左の表の行をすべて返す", "両方の表の行をすべて返す", "全組み合わせを返す"], "JOIN は INNER JOIN と同じで、結合条件に合う行だけが返る。"],
+            ["結合", "`emp` と `dept` の両方に `dept_id` 列がある。`SELECT dept_id FROM emp e JOIN dept d ON e.dept_id = d.dept_id;` の結果は？", ["列の定義があいまいというエラー", "emp 側の値が表示される", "dept 側の値が表示される", "2列表示される"], "同名の列には表接頭辞（e.dept_id など）が必要。"],
+            ["結合", "`emp e JOIN dept USING (dept_id)` で、SELECT 句に `dept.dept_id` と書くとどうなる？", ["エラーになる", "dept の値が出る", "emp の値が出る", "NULL になる"], "USING に書いた列には表接頭辞を付けられない。"],
+            ["結合", "3つの表 `a` ・ `b` ・ `c` を内部結合する正しい書き方は？", ["`a JOIN b ON a.id = b.id JOIN c ON b.id = c.id`", "`a JOIN b JOIN c ON a.id = c.id`", "`a JOIN b, c ON a.id = b.id`", "`a JOIN b ON a.id = b.id AND c`"], "JOIN ... ON ... を続けて書く。ON が結合条件、WHERE が絞り込み。"],
+            ["副問合せ", "`WHERE salary = (SELECT salary FROM emp WHERE dept_id = 10)` の副問合せが2行以上返すとどうなる？", ["エラーになる", "最初の1行で比べる", "最大値で比べる", "1行も返らない"], "= で比べる副問合せが2行以上を返すとエラー。複数行なら IN・ANY・ALL を使う。"],
+            ["副問合せ", "`EXISTS (副問合せ)` が真になる条件は？", ["副問合せが1行でも返せば真", "副問合せがすべての行を返せば真", "副問合せの結果が NULL なら真", "副問合せが1行だけ返せば真"], "EXISTS は副問合せが1行でも返せば真。"],
+            ["データ変更", "`UPDATE emp SET salary = 0;` （WHERE なし）を実行するとどうなる？", ["すべての行の salary が 0 になる", "エラーになる", "1行目だけ変わる", "何も変わらない"], "UPDATE と DELETE は WHERE を省くとすべての行が対象になる。"],
+            ["データ変更", "`INSERT` の後に `CREATE TABLE` を実行し、続けて `ROLLBACK` した。`INSERT` した行は？", ["残る（DDL でそれまでの変更が確定されている）", "取り消される", "一部だけ取り消される", "エラーになる"], "DDL を実行すると、それまでの変更は自動で確定される。"],
+            ["データ変更", "シーケンス `s` で `s.NEXTVAL` を3回取り出して `ROLLBACK` した。次の `s.NEXTVAL` は？", ["4（番号は戻らず欠番になる）", "1", "3", "エラー"], "ROLLBACK してもシーケンスの番号は戻らない。"],
+            ["データ変更", "索引について正しいものは？", ["検索を速くするためのもので、主キー制約の列には自動で作られる", "表などに付ける別名である", "連番を作るオブジェクトである", "データを更新するたびに必ず削除される"], "別名はシノニム、連番はシーケンス。"],
+            ["データ変更", "外部キー（FOREIGN KEY）について正しいものは？", ["子の行が残っている親の行は消せない", "親の表に無い値も入れられる", "NULL は入らない", "1つの表に1つだけ"], "外部キーは親の表に無い値を入れられず、子の行が残っている親の行は消せない。"],
+            ["ビュー", "`CREATE VIEW v AS SELECT salary * 12 FROM emp;` を実行するとどうなる？", ["エラーになる（式の列には列別名が必要）", "作成できる", "salary 列だけの View ができる", "元の表が変わる"], "式やファンクションを書いた列には列別名が必要。"],
+            ["ビュー", "`DROP VIEW v;` を実行した。元の表 `emp` とそのデータは？", ["そのまま残る", "データだけ消える", "表ごと消える", "ロールバックされる"], "DROP VIEW はビューだけを消す。CREATE OR REPLACE VIEW は同名があれば置き換える。"],
+            ["ビュー", "`emp(dept_id, bonus)` は (10, 100)・(10, NULL)・(20, 50) の3行。ビュー `v` は `SELECT dept_id, COUNT(*) cnt, SUM(NVL(bonus, 0)) total FROM emp GROUP BY dept_id` 。`SELECT * FROM v WHERE dept_id = 10;` の結果は？", ["cnt = 2, total = 100", "cnt = 1, total = 100", "cnt = 2, total = NULL", "cnt = 2, total = 150"], "部門10は2行、NVL で NULL が 0 になるので合計 100。"]
+        ];
+        const app = document.getElementById('app');
+        let S;
+        const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+        const fmt = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+        const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a };
+        function home() {
+            const cats = [...new Set(Q.map(q => q[0]))];
+            app.innerHTML = `<h1>オラクルSQL 中級 対策問題集</h1>
+ <p class="mu">理解度テスト（4択・1問2点）の練習用です。全${Q.length}問。選択肢は毎回シャッフルされます。</p>
+ <div class="card"><b>出題範囲</b>
+ <label><input type="radio" name="c" value="" checked> すべて（${Q.length}問）</label>
+ ${cats.map(c => `<label><input type="radio" name="c" value="${c}"> ${c}（${Q.filter(q => q[0] == c).length}問）</label>`).join('')}
+ <label><input type="radio" name="c" value="__neg"> 「誤っているものを選ぶ」問題だけ</label>
+ <div class="row"><button class="p" id="go">スタート</button></div></div>
+ <p class="mu">教科書やノートを見ずに、自分の言葉で答えを考えてから選びましょう。</p>`;
+            document.getElementById('go').onclick = () => {
+                const v = document.querySelector('input[name=c]:checked').value;
+                let list = Q.filter(q => v === '' || (v === '__neg' ? q[4] : q[0] === v));
+                start(list);
+            };
+        }
+        function start(list) { S = { qs: shuf(list).map(q => ({ q, opts: shuf(q[2].map((t, i) => ({ t, ok: i === 0 }))) })), i: 0, score: 0, wrong: [], done: false }; show() }
+        function show() {
+            const n = S.qs.length, { q, opts } = S.qs[S.i];
+            app.innerHTML = `<div class="mu">${S.i + 1} / ${n}　正解 ${S.score}</div>
+ <div class="bar"><i style="width:${S.i / n * 100}%"></i></div>
+ <div class="card"><span class="tag">${q[0]}</span>${q[4] ? '<span class="tag neg">誤っているものを選ぶ</span>' : ''}
+ <p>${fmt(q[1])}</p><div id="o"></div><div id="ex"></div></div>`;
+            const o = document.getElementById('o');
+            opts.forEach(x => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = fmt(x.t); b.onclick = () => answer(x, b); o.appendChild(b) });
+        }
+        function answer(x, b) {
+            const { q, opts } = S.qs[S.i];
+            const bs = [...document.querySelectorAll('.opt')];
+            bs.forEach((el, k) => { el.disabled = true; if (opts[k].ok) el.classList.add('ok') });
+            if (x.ok) S.score++; else { b.classList.add('ng'); S.wrong.push(S.qs[S.i]) }
+            const last = S.i === S.qs.length - 1;
+            document.getElementById('ex').innerHTML = `<div class="ex"><b>${x.ok ? '正解！' : '不正解'}</b><br>${fmt(q[3])}</div><div class="row"><button class="p" id="nx">${last ? '結果を見る' : '次へ'}</button></div>`;
+            document.getElementById('nx').onclick = () => { last ? result() : (S.i++, show()) };
+        }
+        function result() {
+            const n = S.qs.length, pt = Math.round(S.score / n * 100);
+            app.innerHTML = `<h1>結果</h1><div class="card"><div class="big">${S.score} / ${n} 問正解</div>
+ <p>100点満点に換算すると <b>${pt}点</b>（本番は1問2点）</p>
+ ${S.wrong.length ? `<p>間違えた問題が ${S.wrong.length} 問あります。</p>` : '<p>全問正解です！</p>'}
+ <div class="row">${S.wrong.length ? '<button class="p" id="rw">間違えた問題だけ再挑戦</button>' : ''}<button id="hm">最初に戻る</button></div></div>
+ ${S.wrong.map(w => `<div class="card"><p>${fmt(w.q[1])}</p><p><b>答え：</b>${fmt(w.q[2][0])}</p><p class="mu">${fmt(w.q[3])}</p></div>`).join('')}`;
+            document.getElementById('hm').onclick = home;
+            const r = document.getElementById('rw'); if (r) r.onclick = () => start(S.wrong.map(w => w.q));
+        }
+        home();
+    </script>
+</body>
+
+</html>
