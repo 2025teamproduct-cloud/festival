@@ -1,7 +1,7 @@
-/* /room1-hansel.css
+/* /solve/css/room1-hansel.css
    第1の部屋に「ヘンゼルとグレーテル」風デコレーションを適用（CSSのみ）
 
-   index.html の room1.css の「次の行」に追加してください。
+   solve/index.html の room1.css の「次の行」に追加してください。
    <link rel="stylesheet" href="css/room1.css">
    <link rel="stylesheet" href="css/room1-hansel.css">
 

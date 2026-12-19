@@ -1,9 +1,10 @@
-// /room1.js
+//  /solve/js/room2.js
 
+// ハリネズミは5匹から4匹を選ぶ形にしています。 会場の設定に青色のハリネズミもいるため、
+// 青は選ばない選択肢（ひっかけ）として入れました。4匹だけを並べたい場合は、choices か
+// ら青を消して、answer を [0, 1, 2, 3] にしてください（緑が3番目になります）。
 
-/* =========================================================
-   ここから設定エリア
-   ========================================================= */
+/* ====================== ここから設定エリア ====================== */
 
 /*
     ページ一覧（表紙のあと、上から順にめくっていく）
@@ -11,142 +12,119 @@
     ・choices が無いページ ＝ 導入ページ（「次へ」ボタンでめくる）
     ・choices があるページ ＝ 問題ページ（選択肢を選んで「確認」→ 正解でめくる）
 
-    id      : index.html の data-page / data-text / data-q と一致させる
+    id      : solve/room2.html の data-page / data-text / data-q と一致させる
     text    : PC は左ページ、スマホはページ上半分に表示。"\n" で改行できる
     choices : 選択肢の表示文字
-    answer  : 正解の選択肢の番号（0始まり。1つ目が正解なら 0）
-
-    ※ ページを増やすときは、この配列と index.html の両方に足してください。
+    answer  : 正解
+              ・数字         … 1つ選ぶ問題。正解の選択肢の番号（0始まり）
+              ・数字の配列   … 順番に選ぶ問題。正解の順に並べた選択肢の番号（0始まり）
 */
 const PAGES = [
 
-    /* ---------- 1ページ目：あらすじ ---------- */
+    /* ---------- 7ページ目：Q3 ハリネズミ（順番選択） ---------- */
     {
-        id: "story",
+        id: "q3",
         text:
-            "ある学校の文化祭で出し物を楽しんでいると、\n"+
-            "あなたは、古びた1冊の本を手にする。\n\n" +
-            "お題は\n" +
-            "「お菓子の森と不思議な国からの脱出」\n\n" +
-            "好奇心にかられ表紙を開いた瞬間、視界が強い\n"+
-            "光に包まれ、本の中に吸い込まれてしまった。\n" +
-            "目を開けると『ヘンゼルとグレーテル』の世界を彷彿とさせる、濃い霧が覆う森の中にいた。"
-    },
-
-    /* ---------- 2ページ目：石ころ・看板 ---------- */
-    {
-        id: "n1",
-        text:
-            "出口を探していると、地面にポツポツと霧に\n"+
-            "紛れて月明かりに照らされて光っている石ころを見つけた。" +
-            "出口の手がかりだと考えたあなたは\n"+
-            "石ころを辿ってみることにした。\n\n" +
-            "石ころを辿って進むと枝分かれした道が\n"+
-            "行く先を阻む。" +
-            "分かれ道の間にひとつの看板が\n"+
-            "立てられている。\n\n" +
-            "そこに書かれていたのは…"
-    },
-
-    /* ---------- 3ページ目：Q1 ---------- */
-    {
-        id: "q1",
-        text:
-            "【Q1】\n" +
-            "　隠されたヒントで正しい道を見つけろ。",
+            "【Q3】\n" +
+            "　女王様が好きな順番を導き出せ\n",
 
         choices: [
-            "クローバーの道",
-            "お花の道",
-            "月の道",
-            "切り株の道"
+            "紫色のハリネズミ",   // 0
+            "桃色のハリネズミ",   // 1
+            "黄色のハリネズミ",   // 2
+            "緑色のハリネズミ",   // 3
+            "青色のハリネズミ",   // 4
         ],
 
-        answer: 0   // クローバーの道
+        /* 桃 → 黄 → 紫 → 緑 */
+        answer: [1, 2, 0, 3]
     },
 
-    /* ---------- 4ページ目：パンくず ---------- */
+    /* ---------- 8ページ目：タルト事件 ---------- */
     {
-        id: "n2",
+        id: "n5",
         text:
-            "さらに霧の森を進むと、今度はパンくずが道に\n"+
-            "撒かれている。" +
-            "パンくずを追ってみると、\n"+
-            "森の鳥たちに食べられてしまっていた。\n\n" +
-            "鳥たちを追い返すと、なにか書かれている跡を\n"+
-            "道に見つけた。どういう意味なんだろうか。"
+            "ゴールした時、トランプ兵が慌て会場の中に\n"+
+            "駆け込み大声で叫ぶ。\n" +
+            "「女王様のタルトが何者かに盗まれました！」と。\n\n" +
+            "それを聞いた女王様は顔を真っ赤にして怒り、あなたに言った。\n\n" +
+            "「私のタルトを盗んだ犯人だな！」 \n"+
+            "「即刻、首をはねておしまい！」\n\n" +
+            "あなたは犯人にされてしまった。"
     },
 
-    /* ---------- 5ページ目：Q2 ---------- */
+    /* ---------- 9ページ目：Q4 真犯人 ---------- */
     {
-        id: "q2",
+        id: "q4",
         text:
-            "【Q2】\n" +
-            " パンくずが示す答えを導き出せ。",
+            "【Q4】\n" +
+            "　無実を証明するため、真犯人を見つけ出せ！",
 
-        // TODO: 仮の選択肢です。実際の選択肢に変更してください（正解は「お菓子の家」）
+        // TODO: 仮の選択肢です。実際の選択肢に変更してください（正解は「トランプ兵♠2」）
         choices: [
-            "魔女の小屋",
-            "森の出口",
-            "お菓子の家",
-            "パン屋さん"
+            "トランプ兵♥2",
+            "トランプ兵♠2",
+            "トランプ兵♦2",
+            "トランプ兵♣2"
         ],
 
-        answer: 2   // お菓子の家
+        answer: 1   // トランプ兵♠2
     },
 
-    /* ---------- 6ページ目：お菓子の家 ---------- */
+    /* ---------- 10ページ目：おまじない ---------- */
     {
-        id: "n3",
+        id: "n6",
         text:
-            "答えを導き出すと、森の霧が晴れ、目の前に突然\n"+
-            "大きなお菓子の家が現れた。\n\n" +
-            "家の前にいた魔女に話しかけると、その家の中に\n"+
-            "招き入れられた。"
-    },
-
-    /* ---------- 6ページ目（続き）：アリスの世界 ---------- */
-    {
-        id: "n4",
-        text:
-            "お菓子の扉を開けた瞬間、空間が歪む。\n" +
-            "そこはお菓子の部屋ではなく、トランプの兵士が隊列を組む『不思議の国のアリス』世界。\n"+
-            "そのクロッケー大会の真っ最中だった…。\n\n" +
-            "フラミンゴをマレットに、ハリネズミをボールとしている奇妙な試合。\n" +
-            "ハートの女王があなたを見つけ、声を上げた。"
+            "真犯人が見つかった。ハートの女王様は、\n"+
+            "タルトを盗んだ犯人の首を\n"+
+            "撥ねてしまった。\n\n" +
+            "真犯人が見つかってご満悦な女王様は、\n"+
+            "あなたに言った。\n\n" +
+            "「お前、出口を探しているんだってね。\n"+
+            "アタシが帰り方を教えてやろう。」\n\n" +
+            "犯人を見つけ出してくれたお礼として、\n"+
+            "元の世界に戻れるおまじないを教えてくれた。\n\n" +
+            "「あなたたちはただのトランプで本の1部だ！」"
     }
 
 ];
 
 
-/* 最後のページをめくったあと（クリアページ）に左ページへ表示する文言 */
+/* 最後のページ（11ページ目）が見えたときに、PCの左ページへ表示する文言 */
 const CLEAR_TEXT =
-    "🎉 全問正解！\n\n" +
-    "スタッフにこの画面を見せて、次の部屋へ進んでください。";
+    "このおまじないを唱えて、元の世界に帰ろう。\n\n" +
+    "「あなたたちはただのトランプで本の1部だ！」";
 
 
-/* 正解してからページがめくれ始めるまでの時間 */
+// 正解してからページがめくれ始めるまでの時間
 const FLIP_DELAY_MS = 500;
 
-/* ページがめくれる演出の時間（room1.css の .flip-page transition と合わせる） */
+// ページがめくれる演出の時間（room2.css の .flip-page transition と合わせる）
 const FLIP_DURATION_MS = 600;
 
-/* 表紙を開くアニメーション時間（room1.css の coverOpen と合わせる） */
+// 表紙を開くアニメーション時間（room2-intro.css の coverOpenAlice と合わせる）
 const COVER_OPEN_DURATION_MS = 1100;
 
-
-/* =========================================================
-   設定エリアここまで
-   ========================================================= */
+/* ====================== 設定エリアここまで ====================== */
 
 
-const SESSION_KEY = 'festival-room1-progress-v4';
+const SESSION_KEY = 'festival-room2-progress-v2';
 
 function isQuestion(page) {
     return Array.isArray(page.choices);
 }
 
 const QUESTION_PAGES = PAGES.filter(isQuestion);
+
+/* 順番選択の問題か（answer が配列） */
+function isOrder(q) {
+    return Array.isArray(q.answer);
+}
+
+/* 確認ボタンが押せるようになるために必要な選択数 */
+function needCount(q) {
+    return isOrder(q) ? q.answer.length : 1;
+}
 
 let savedSession = {};
 try {
@@ -163,7 +141,7 @@ let pageIndex =
         ? savedSession.pageIndex
         : 0;
 
-/* 各問題で選択中の選択肢番号（id → 番号）。未選択は無し */
+/* 各問題で選択中の選択肢番号（id → 選んだ順の配列） */
 const selections = {};
 
 QUESTION_PAGES.forEach(q => {
@@ -172,22 +150,18 @@ QUESTION_PAGES.forEach(q => {
         ? savedSession.selections[q.id]
         : null;
 
-    if (Number.isInteger(saved) && saved >= 0 && saved < q.choices.length) {
-        selections[q.id] = saved;
-    }
+    selections[q.id] = Array.isArray(saved)
+        ? saved.filter(n => Number.isInteger(n) && n >= 0 && n < q.choices.length)
+        : [];
 });
 
-/* ゲーム開始済みか（表紙の二重タップ防止） */
+/* 表紙を開いて本を読み始めたか（二重タップ防止） */
 let gameStarted = savedSession.started === true || pageIndex > 0;
-
-/* 初回ポップアップを確認済みか */
-let hintSeen = savedSession.hintSeen === true || gameStarted;
 
 function saveSession() {
     try {
         sessionStorage.setItem(SESSION_KEY, JSON.stringify({
             started: gameStarted,
-            hintSeen: hintSeen,
             pageIndex: pageIndex,
             selections: selections
         }));
@@ -215,7 +189,6 @@ function solvedCount() {
 }
 
 function updateProgress() {
-
     document.getElementById('progressText').textContent =
         '正解数: ' + solvedCount() + ' / ' + QUESTION_PAGES.length;
 }
@@ -278,7 +251,7 @@ function renderQuestion(id) {
     }
 
     const q = PAGES[pageNumber(id)];
-    const selected = selections[id];
+    const sel = selections[id];
     const solved = isSolved(id);
     const box = row.querySelector('.choices');
 
@@ -287,15 +260,27 @@ function renderQuestion(id) {
     q.choices.forEach((label, ci) => {
 
         const b = document.createElement('button');
+        const pos = sel.indexOf(ci);
 
         b.type = 'button';
         b.className = 'choice';
-        b.textContent = label;
         b.disabled = solved;
 
-        if (selected === ci) {
+        if (pos >= 0) {
             b.classList.add('selected');
         }
+
+        /* 順番選択：押した順の番号を表示 */
+        if (isOrder(q)) {
+            const badge = document.createElement('span');
+            badge.className = 'choice-order';
+            badge.textContent = pos >= 0 ? String(pos + 1) : '';
+            b.appendChild(badge);
+        }
+
+        const t = document.createElement('span');
+        t.textContent = label;
+        b.appendChild(t);
 
         b.addEventListener('click', () => selectChoice(id, ci));
 
@@ -305,8 +290,22 @@ function renderQuestion(id) {
     const confirmBtn = row.querySelector('.confirm-btn');
 
     if (confirmBtn) {
-        confirmBtn.disabled = solved || selected === undefined;
+        confirmBtn.disabled = solved || sel.length !== needCount(q);
     }
+
+    const resetBtn = row.querySelector('.reset-btn');
+
+    if (resetBtn) {
+        resetBtn.disabled = solved || sel.length === 0;
+    }
+}
+
+function clearFeedback(id) {
+
+    const fb = getRow(id).querySelector('.feedback');
+
+    fb.textContent = '';
+    fb.className = 'feedback';
 }
 
 function selectChoice(id, ci) {
@@ -315,12 +314,37 @@ function selectChoice(id, ci) {
         return;
     }
 
-    selections[id] = ci;
+    const q = PAGES[pageNumber(id)];
+    const sel = selections[id];
 
-    const fb = getRow(id).querySelector('.feedback');
-    fb.textContent = '';
-    fb.className = 'feedback';
+    if (isOrder(q)) {
 
+        const pos = sel.indexOf(ci);
+
+        if (pos >= 0) {
+            sel.splice(pos, 1);              // 選び直し（番号は自動で詰める）
+        } else if (sel.length < needCount(q)) {
+            sel.push(ci);
+        }
+
+    } else {
+        selections[id] = [ci];
+    }
+
+    clearFeedback(id);
+    renderQuestion(id);
+    saveSession();
+}
+
+function resetSelection(id) {
+
+    if (isSolved(id)) {
+        return;
+    }
+
+    selections[id] = [];
+
+    clearFeedback(id);
     renderQuestion(id);
     saveSession();
 }
@@ -331,9 +355,14 @@ QUESTION_PAGES.forEach(q => {
 
     const row = getRow(q.id);
     const confirmBtn = row && row.querySelector('.confirm-btn');
+    const resetBtn = row && row.querySelector('.reset-btn');
 
     if (confirmBtn) {
         confirmBtn.addEventListener('click', () => checkAnswer(q.id, confirmBtn));
+    }
+
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => resetSelection(q.id));
     }
 });
 
@@ -344,10 +373,7 @@ QUESTION_PAGES.forEach(q => {
 
 function flipPage(pageName) {
 
-    const page =
-        document.querySelector(
-            '.flip-page[data-page="' + pageName + '"]'
-        );
+    const page = document.querySelector('.flip-page[data-page="' + pageName + '"]');
 
     if (page) {
         page.classList.add('flipped');
@@ -392,7 +418,6 @@ function startGame() {
     }
 
     gameStarted = true;
-    hintSeen = true;
 
     const bookFrame = document.getElementById('bookFrame');
     const cover = document.querySelector('.flip-page.cover');
@@ -401,14 +426,11 @@ function startGame() {
         return;
     }
 
-    /*
-        本を即座に表示してから、その上で表紙をめくる。
-        （表紙の終了を待って本を表示すると、一瞬消えて見えるため）
-    */
+    /* 本を即座に表示してから、その上で表紙をめくる */
     bookFrame.classList.remove('pre-start');
     bookFrame.classList.add('started');
 
-    /* PC用：左ページに1ページ目をセット */
+    /* PC用：左ページに最初のページをセット */
     updateLeftText();
 
     saveSession();
@@ -422,20 +444,11 @@ function startGame() {
     }, COVER_OPEN_DURATION_MS);
 }
 
-
-/* =========================================================
-   表紙（本）のタップ
-   ========================================================= */
-
 const bookCover = document.getElementById('bookCover');
 
 if (bookCover) {
 
-    bookCover.addEventListener(
-        'click',
-        startGame,
-        { once: true }
-    );
+    bookCover.addEventListener('click', startGame);
 
     /* キーボード操作（Enter / Space）でも開けるようにする */
     bookCover.addEventListener('keydown', event => {
@@ -471,64 +484,6 @@ document.querySelectorAll('.next-btn').forEach(button => {
 
 
 /* =========================================================
-   初回アクセス時のポップアップ
-
-   QRコードから最初に開いたとき（表紙を開く前）だけ表示する。
-   閉じたあと・ゲーム開始後・再読み込み時は表示しない。
-   ========================================================= */
-
-const hintPopup = document.getElementById('hintPopup');
-
-function closeHint() {
-
-    if (!hintPopup || hintPopup.hidden) {
-        return;
-    }
-
-    hintPopup.hidden = true;
-    hintSeen = true;
-    saveSession();
-}
-
-function showHintIfFirstVisit() {
-
-    if (!hintPopup || hintSeen || gameStarted) {
-        return;
-    }
-
-    hintPopup.hidden = false;
-
-    const closeButton = document.getElementById('hintClose');
-
-    if (closeButton) {
-        closeButton.focus({ preventScroll: true });
-    }
-}
-
-if (hintPopup) {
-
-    const closeButton = document.getElementById('hintClose');
-
-    if (closeButton) {
-        closeButton.addEventListener('click', closeHint);
-    }
-
-    /* 背景（ポップアップの外側）をタップしても閉じる */
-    hintPopup.addEventListener('click', event => {
-        if (event.target === hintPopup) {
-            closeHint();
-        }
-    });
-
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') {
-            closeHint();
-        }
-    });
-}
-
-
-/* =========================================================
    セッション復元
    ========================================================= */
 
@@ -543,13 +498,14 @@ function restoreSession() {
     const bookFrame = document.getElementById('bookFrame');
     const cover = document.querySelector('.flip-page.cover');
 
-    if (!bookFrame || !cover) {
-        return;
+    if (bookFrame) {
+        bookFrame.classList.remove('pre-start');
+        bookFrame.classList.add('started');
     }
 
-    bookFrame.classList.remove('pre-start');
-    bookFrame.classList.add('started');
-    cover.style.visibility = 'hidden';
+    if (cover) {
+        cover.style.visibility = 'hidden';
+    }
 
     /* めくり済みのページを戻す */
     PAGES.forEach((page, i) => {
@@ -562,11 +518,12 @@ function restoreSession() {
 
         if (isQuestion(page)) {
 
-            const fb = getRow(page.id).querySelector('.feedback');
+            const row = getRow(page.id);
+            const fb = row.querySelector('.feedback');
+
             fb.textContent = '正解！';
             fb.className = 'feedback ok';
-
-            getRow(page.id).classList.add('solved');
+            row.classList.add('solved');
             renderQuestion(page.id);
 
         } else {
@@ -585,42 +542,6 @@ function restoreSession() {
 }
 
 restoreSession();
-showHintIfFirstVisit();
-
-
-/* =========================================================
-   次の部屋へ
-   ========================================================= */
-
-const nextRoomLink = document.querySelector('#clearBox a.nextlink');
-let isLeavingRoom = false;
-
-if (nextRoomLink) {
-    nextRoomLink.addEventListener('click', event => {
-        if (
-            event.button !== 0 ||
-            event.metaKey ||
-            event.ctrlKey ||
-            event.shiftKey ||
-            event.altKey ||
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ) {
-            return;
-        }
-
-        event.preventDefault();
-
-        if (isLeavingRoom) {
-            return;
-        }
-
-        isLeavingRoom = true;
-        document.querySelector('.wrap').classList.add('leaving-room');
-        window.setTimeout(() => {
-            window.location.href = nextRoomLink.href;
-        }, 320);
-    });
-}
 
 
 /* =========================================================
@@ -632,19 +553,25 @@ function checkAnswer(id, btn) {
     const row = btn.closest('.question');
     const feedback = row.querySelector('.feedback');
     const q = PAGES[pageNumber(id)];
+    const sel = selections[id];
 
-    /* いま表示中の問題以外、未選択、正解済みは何もしない */
+    /* いま表示中の問題以外、選択数が足りない場合は何もしない */
     if (
         !PAGES[pageIndex] ||
         PAGES[pageIndex].id !== id ||
-        selections[id] === undefined
+        sel.length !== needCount(q)
     ) {
         return;
     }
 
+    const ok = isOrder(q)
+        ? q.answer.every((a, i) => sel[i] === a)
+        : sel[0] === q.answer;
+
+
     /* ----- 正解 ----- */
 
-    if (selections[id] === q.answer) {
+    if (ok) {
 
         feedback.textContent = '正解！';
         feedback.className = 'feedback ok';

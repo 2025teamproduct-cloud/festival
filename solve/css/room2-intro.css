@@ -1,7 +1,7 @@
-/* /css/room2-intro.css
+/* /solve/css/room2-intro.css
    第2の部屋：表紙画像(alice.jpg)・あらすじページ
 
-   room2.html で room2.css / room2-alice.css より「後」に読み込むこと。
+   solve/room2.html で room2.css / room2-alice.css より「後」に読み込むこと。
    表紙まわりの土台スタイル（配置・開くアニメーション）も
    このファイル内に含めているので、room2.css 側に表紙の定義が無くても動きます。
 */

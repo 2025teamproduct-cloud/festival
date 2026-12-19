@@ -1,7 +1,7 @@
-/* /css/room1-intro.css
+/* /solve/css/room1-intro.css
    表紙画像(hansel.jpg)・初回ポップアップ・あらすじページ
 
-   index.html で room1.css / room1-hansel.css より「後」に読み込むこと。
+   solve/index.html で room1.css / room1-hansel.css より「後」に読み込むこと。
    （room1-hansel.css の表紙装飾を上書きするため）
 */
 
@@ -9,7 +9,7 @@
 /* =========================================================
    本の中の文章（あらすじ・問題文）のフォント
 
-   index.html で読み込んでいる Shippori Mincho B1 を使う。
+   solve/index.html で読み込んでいる Shippori Mincho B1 を使う。
    読み込めない場合は、その後ろの明朝体に切り替わる。
    ========================================================= */
 

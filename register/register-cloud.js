@@ -1,4 +1,4 @@
-// js/register-cloud.js
+// register/register-cloud.js
 (() => {
   'use strict';
 
