@@ -1,3 +1,4 @@
+// api/register/js
 import { cert, getApps, initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 
